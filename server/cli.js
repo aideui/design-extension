@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CLI for the Forge Design local bridge
+ * CLI for the AideUI Design local bridge
  *
  * Usage:
  *   node cli.js status
@@ -197,7 +197,7 @@ Commands:
 
 Any command takes --tab <id> (an open tab) and --frame <id> (an iframe from frames).
 Each calling agent session gets its own background tab automatically;
---agent <name> (or FORGE_DESIGN_AGENT) picks one explicitly.
+--agent <name> (or AIDEUI_DESIGN_AGENT) picks one explicitly.
 Snapshot refs (e12, f3e12) work wherever a selector does.
 
 Examples:
@@ -220,9 +220,10 @@ async function main() {
     return;
   }
 
-  // --tab / --frame / --agent work on any command. --agent (or FORGE_DESIGN_AGENT)
+  // --tab / --frame / --agent work on any command. --agent (or AIDEUI_DESIGN_AGENT, legacy FORGE_DESIGN_AGENT)
   // gives this caller its own background tab, so parallel agents do not collide.
-  const target = process.env.FORGE_DESIGN_AGENT ? { agent: process.env.FORGE_DESIGN_AGENT } : callerAgent();
+  const envAgent = process.env.AIDEUI_DESIGN_AGENT || process.env.FORGE_DESIGN_AGENT;
+  const target = envAgent ? { agent: envAgent } : callerAgent();
   for (const [flag, key] of [['--tab', 'tabId'], ['--frame', 'frameId'], ['--agent', 'agent']]) {
     const at = rest.indexOf(flag);
     if (at === -1) continue;

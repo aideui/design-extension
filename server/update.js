@@ -6,9 +6,11 @@ import { promisify } from 'node:util';
 
 const execFile = promisify(execFileCb);
 
-const REPO_URL = 'https://github.com/forge-ui/forge-design-extension';
+// Chrome keeps the manifest name from install time, so folders installed before the rename still say Forge Design.
+const EXTENSION_NAMES = ['AideUI Design', 'Forge Design'];
+const REPO_URL = 'https://github.com/aideui/design-extension';
 export const RELEASES_API =
-  'https://api.github.com/repos/forge-ui/forge-design-extension/releases/latest';
+  'https://api.github.com/repos/aideui/design-extension/releases/latest';
 
 export function readExtensionVersion(dir) {
   try {
@@ -67,7 +69,7 @@ export function extensionDirsFromPrefs(prefsJson) {
   for (const info of Object.values(settings)) {
     const name = info?.manifest?.name;
     const dir = info?.path;
-    if (name !== 'Forge Design' || !dir || !path.isAbsolute(dir)) continue;
+    if (!EXTENSION_NAMES.includes(name) || !dir || !path.isAbsolute(dir)) continue;
     if (fs.existsSync(path.join(dir, 'manifest.json'))) dirs.push(path.resolve(dir));
   }
   return dirs;
@@ -196,7 +198,7 @@ export async function updateInstalledExtension({
     extraDirs: [rootExtensionDir],
     prefsFiles: listChromePreferenceFiles(home),
   });
-  if (!dirs.length) throw new Error('no Forge Design extension folder found');
+  if (!dirs.length) throw new Error('no AideUI Design extension folder found');
 
   // A git checkout updates with git pull; it only needs the release for the zip path.
   const gitOnly = dirs.every((dir) => findGitRoot(dir));

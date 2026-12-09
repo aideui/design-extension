@@ -1073,7 +1073,7 @@ function mountForgePreview(host, spec) {
     io.disconnect();
     const api = window.ForgePalette;
     if (!api?.mount) {
-      stage.textContent = spec.exportName || spec.name || 'Forge';
+      stage.textContent = spec.exportName || spec.name || 'AideUI';
       return;
     }
     Promise.resolve(api.adoptKit ? api.adoptKit(shadow, KIT_HREF) : null).then(() => {
@@ -1236,7 +1236,7 @@ function positionLabel(position) {
 }
 
 function componentLabel(component) {
-  if (!component) return 'Forge';
+  if (!component) return 'AideUI';
   if (component.variant && component.variant !== 'default') {
     return `${component.name}（${component.variant}）`;
   }
@@ -2296,7 +2296,7 @@ async function checkBridge() {
 }
 
 const UPDATE_CHECK_URL =
-  'https://raw.githubusercontent.com/forge-ui/forge-design-extension/main/extension/manifest.json';
+  'https://raw.githubusercontent.com/aideui/design-extension/main/extension/manifest.json';
 const UPDATE_CHECK_MS = 12 * 60 * 60 * 1000;
 
 let pendingUpdateVersion = null;

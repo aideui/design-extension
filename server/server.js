@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Forge Design — local control server
+ * AideUI Design — local control server
  *
  * Extension connects via WebSocket.
  * Agent/CLI sends commands via HTTP.
@@ -410,7 +410,7 @@ async function handleTurn(req, res, { session, owner } = {}) {
           rules: [context, bridgeHint()].filter(Boolean).join('\n'),
           sessionId: session?.id,
           cwd,
-          env: { FORGE_DESIGN_AGENT: agent },
+          env: { AIDEUI_DESIGN_AGENT: agent, FORGE_DESIGN_AGENT: agent },
           screenshotPath,
           timeoutMs: payload.timeoutMs,
           onEvent: (event) => {
@@ -798,7 +798,7 @@ wss.on('connection', (socket) => {
 
 server.listen(PORT, HOST, () => {
   console.log('');
-  console.log('Forge Design bridge running');
+  console.log('AideUI Design bridge running');
   console.log(`  http://${HOST}:${PORT}`);
   console.log(`  token: ${state.token}`);
   console.log('');

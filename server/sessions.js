@@ -36,7 +36,7 @@ function flattenContent(content) {
 }
 
 const INJECTED_CONTEXT_RE =
-  /用户当前正在看这个 Chrome 页面：|读取或操作用户的 Chrome 页面用本机桥|用户选中了这个元素|用户要把一个 Forge 组件|用户要把多个 Forge 组件|用户框选了页面区域|element crop \(optional visual\):|annotated screenshot:|截图是选中元素附近的小图|按红框、箭头、笔迹和文字/;
+  /用户当前正在看这个 Chrome 页面：|读取或操作用户的 Chrome 页面用本机桥|用户选中了这个元素|用户要把一个 (?:Forge|AideUI) 组件|用户要把多个 (?:Forge|AideUI) 组件|用户框选了页面区域|element crop \(optional visual\):|annotated screenshot:|截图是选中元素附近的小图|按红框、箭头、笔迹和文字/;
 const CROP_HINT = '截图是选中元素附近的小图，不是整页。';
 const ANNOTATE_HINT = '按红框、箭头、笔迹和文字理解要改的位置。';
 const CONTINUATION_RE = /^This session is being continued from a previous conversation/i;
@@ -630,7 +630,7 @@ export function buildGrokContext({ page, screenshotPath, screenshotKind, screens
         `#${n}`,
         `component: ${component.name || ''}`,
         `id: ${component.id || ''}`,
-        `import from: @forge-ui-official/core`,
+        `import from: @aideui/core`,
         `exports: ${exports.join(', ') || component.name || ''}`,
       ];
       if (component.variant && component.variant !== 'default') {
@@ -660,14 +660,14 @@ export function buildGrokContext({ page, screenshotPath, screenshotKind, screens
       return lines.join('\n');
     };
     if (batch.length > 1) {
-      parts.push('用户要把多个 Forge 组件一次性写进当前页面。编号与页面上的预览块一致。必须在这一轮把全部组件都写入源码，不要只写第一个。');
+      parts.push('用户要把多个 AideUI 组件一次性写进当前页面。编号与页面上的预览块一致。必须在这一轮把全部组件都写入源码，不要只写第一个。');
     } else {
-      parts.push('用户要把一个 Forge 组件放到当前页面上：');
+      parts.push('用户要把一个 AideUI 组件放到当前页面上：');
     }
     parts.push(...batch.map((item, index) => describe(item, index)));
     const composition = batch.map((item, index) => {
       const n = item.index || index + 1;
-      const name = item.component?.name || item.component?.exportName || 'Forge';
+      const name = item.component?.name || item.component?.exportName || 'AideUI';
       if (item.relativeToIndex && item.position === 'inside') {
         return `#${n} ${name} 叠在 #${item.relativeToIndex} 内部`;
       }
@@ -678,13 +678,13 @@ export function buildGrokContext({ page, screenshotPath, screenshotKind, screens
     });
     parts.push('版式（必须按这个相对关系还原，不要擅自改成一列）：');
     parts.push(composition.join('\n'));
-    parts.push('页面上刚插入的 Forge 复刻块是插件 overlay，不是源码。用户点「写入源码」之后才要改文件。');
+    parts.push('页面上刚插入的 AideUI 复刻块是插件 overlay，不是源码。用户点「写入源码」之后才要改文件。');
     parts.push('如果 position 是 left 或 right，写成同一行的左/右兄弟（flex row）。before / after 是上方 / 下方。');
     parts.push('如果 position 是 inside，这一块是叠在宿主内部的内容，不要写成宿主旁边的兄弟。DataTable / FullWidthTable 上的 CellText 或其它组件，写进对应单元格 / columns.render，而不是表格下面另起一块。');
     parts.push('如果 relative to 指向另一块预览，这一块要贴着那一块写，而不是再去找一个新的页面区域。');
-    parts.push('如果当前 cwd 是本地 Forge / Next 应用，在对应页面源码写入真实 import 与 JSX，不要只改 DOM。');
+    parts.push('如果当前 cwd 是本地 AideUI / Next 应用，在对应页面源码写入真实 import 与 JSX，不要只改 DOM。');
     parts.push('如果当前页不是这个仓库跑起来的页面，不要假装已经插入；说明无法写入当前页，并指出应改哪个本地文件。');
-    parts.push('不要手搓等价 UI。只用 @forge-ui-official/core 导出的组件。');
+    parts.push('不要手搓等价 UI。只用 @aideui/core 导出的组件。');
   } else if (pick?.selector) {
     parts.push('用户选中了这个元素。以 DOM 定位为准（不要靠猜截图）：');
     parts.push(`selector: ${pick.selector}`);

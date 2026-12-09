@@ -40,20 +40,21 @@ test('findGitRoot walks up from extension/', () => {
   }
 });
 
-test('extensionDirsFromPrefs only keeps Forge Design unpacked paths', () => {
+test('extensionDirsFromPrefs only keeps AideUI Design unpacked paths', () => {
   const dir = makeTemp('forge-pref-');
   try {
     fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify({ version: '0.3.32' }));
     const dirs = extensionDirsFromPrefs({
       extensions: {
         settings: {
-          aaa: { manifest: { name: 'Forge Design' }, path: dir },
+          aaa: { manifest: { name: 'AideUI Design' }, path: dir },
           bbb: { manifest: { name: 'Other' }, path: dir },
-          ccc: { manifest: { name: 'Forge Design' }, path: '/missing/ext' },
+          ccc: { manifest: { name: 'AideUI Design' }, path: '/missing/ext' },
+          ddd: { manifest: { name: 'Forge Design' }, path: dir },
         },
       },
     });
-    assert.deepEqual(dirs, [path.resolve(dir)]);
+    assert.deepEqual(dirs, [path.resolve(dir), path.resolve(dir)]);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -128,14 +129,14 @@ test('fetchLatestRelease reads the tag from the releases/latest redirect', async
     urls.push(url);
     return {
       status: 302,
-      headers: new Headers({ location: 'https://github.com/forge-ui/forge-design-extension/releases/tag/v0.3.47' }),
+      headers: new Headers({ location: 'https://github.com/aideui/design-extension/releases/tag/v0.3.47' }),
     };
   });
   assert.equal(urls.length, 1, 'no REST API call');
   assert.equal(release.version, '0.3.47');
   assert.equal(
     release.zipUrl,
-    'https://github.com/forge-ui/forge-design-extension/releases/download/v0.3.47/forge-design-extension-v0.3.47.zip',
+    'https://github.com/aideui/design-extension/releases/download/v0.3.47/forge-design-extension-v0.3.47.zip',
   );
 });
 

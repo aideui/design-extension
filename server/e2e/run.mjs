@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Own background tab: never navigate a tab another agent is working in.
-process.env.FORGE_DESIGN_AGENT ||= 'e2e';
+process.env.AIDEUI_DESIGN_AGENT ||= 'e2e';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.join(HERE, '..', 'cli.js');
@@ -333,7 +333,7 @@ await test('agents get separate tabs', async () => {
 
 await test('callers are told apart without --agent', async () => {
   // A non-shell parent process stands in for an agent session.
-  const out = execFileSync('python3', ['-c', `import subprocess,sys; sys.stdout.write(subprocess.run(['node', ${JSON.stringify(CLI)}, 'status'], capture_output=True, text=True, env={k: v for k, v in __import__('os').environ.items() if k != 'FORGE_DESIGN_AGENT'}).stdout)`], { encoding: 'utf8' });
+  const out = execFileSync('python3', ['-c', `import subprocess,sys; sys.stdout.write(subprocess.run(['node', ${JSON.stringify(CLI)}, 'status'], capture_output=True, text=True, env={k: v for k, v in __import__('os').environ.items() if k not in ('FORGE_DESIGN_AGENT', 'AIDEUI_DESIGN_AGENT')}).stdout)`], { encoding: 'utf8' });
   const agent = JSON.parse(out).agent;
   assert(/^[\w.-]+#\d+$/.test(agent) && agent !== 'e2e', 'auto agent key', agent);
 });

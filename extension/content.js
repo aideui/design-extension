@@ -1,5 +1,5 @@
 /**
- * Forge Design — content script
+ * AideUI Design — content script
  * Executes DOM commands inside the real page.
  *
  * Contract: every interactive action moves the visible cursor to the target
@@ -1177,7 +1177,7 @@ function placeListPayload() {
 function layoutComposition(places) {
   const list = places || placeListPayload();
   const lines = list.map((item) => {
-    const name = item.component?.name || item.component?.exportName || 'Forge';
+    const name = item.component?.name || item.component?.exportName || 'AideUI';
     if (item.relativeToIndex && item.position === 'inside') {
       const cell = item.slot?.text ? `「${item.slot.text}」` : item.slot?.col >= 0 ? `第 ${item.slot.row + 1} 行第 ${item.slot.col + 1} 列` : '';
       return `#${item.index} ${name} 叠在 #${item.relativeToIndex} 内部${cell ? ` ${cell}` : ''}`;
@@ -1610,7 +1610,7 @@ function showPlaceGhost(el, position, component, place) {
   const link = shadow.querySelector('link');
   const paint = () => {
     if (api?.mount) api.mount(stage, { ...component, surface: 'ghost' });
-    else stage.textContent = component.exportName || component.name || 'Forge';
+    else stage.textContent = component.exportName || component.name || 'AideUI';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const box = ghost.getBoundingClientRect();
@@ -1647,7 +1647,7 @@ function showPlaceGhost(el, position, component, place) {
 function startPlacer(component) {
   if (annotateSession) stopAnnotator({ cancelled: true });
   if (overlaySession) stopOverlay({ cancelled: true });
-  const block = component && component.name ? component : { name: 'Forge 组件' };
+  const block = component && component.name ? component : { name: 'AideUI 组件' };
 
   let resolve;
   const promise = new Promise((r) => {
@@ -2699,7 +2699,7 @@ async function measureForCapture({ selector, scrollTo, hideFixed, detectScroller
   };
 }
 
-window.__gcbContentVersion = '0.3.49';
+window.__gcbContentVersion = '0.4.0';
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.type === 'ping') {
