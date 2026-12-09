@@ -6,7 +6,7 @@
 
 AideUI Design 是 [AideUI](https://aideui.com) 的工具：一个 Chrome 插件加一个本机桥接。AI 由你本机已登录的编程助手来当（Claude Code、Codex 等），它通过桥接操作你正在用的 Chrome，带着你的登录状态。页面内容留在本机，不经过云端。
 
-[完整演示视频（41 秒）](https://github.com/user-attachments/assets/535ce7a8-f746-42ab-ad97-9f0345165487) · [AideUI](https://github.com/aideui/aideui) · [AideUI Starter](https://github.com/aideui/aideui-starter) · [License: MIT](LICENSE)
+[完整演示视频（41 秒）](https://github.com/user-attachments/assets/535ce7a8-f746-42ab-ad97-9f0345165487) · [AideUI](https://github.com/aideui/aideui) · [AideUI Starter](https://github.com/aideui/starter) · [License: MIT](LICENSE)
 
 ## 两种用法
 
@@ -128,8 +128,8 @@ npm run e2e   # 在你的 Chrome 里用自己的后台标签跑一遍本地测�
 | 项目 | 说明 |
 |------|------|
 | [aideui/aideui](https://github.com/aideui/aideui) | AideUI 组件库与文档，站点 [aideui.com](https://aideui.com) |
-| [aideui/aideui-starter](https://github.com/aideui/aideui-starter) | 用 AideUI 搭管理后台的样板 |
-| [aideui/aideui-agent](https://github.com/aideui/aideui-agent) | 基于 AideUI 的 Agent 产品壳 |
+| [aideui/starter](https://github.com/aideui/starter) | 用 AideUI 搭管理后台的样板 |
+| [forge-ui/forge-agent](https://github.com/forge-ui/forge-agent) | 基于 AideUI 的 Agent 产品壳 |
 
 ## License
 
