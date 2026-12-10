@@ -2699,7 +2699,7 @@ async function measureForCapture({ selector, scrollTo, hideFixed, detectScroller
   };
 }
 
-window.__gcbContentVersion = '0.4.0';
+window.__gcbContentVersion = '0.4.1';
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.type === 'ping') {
