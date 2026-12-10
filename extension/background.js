@@ -1,5 +1,5 @@
 /**
- * Forge Design — background service worker
+ * AideUI Design — background service worker
  *
  * Connects to a local control server over WebSocket and executes browser commands
  * inside the user's real Chrome (tabs + content scripts).
@@ -28,7 +28,7 @@ const agentTabs = new Map();
 const DEFAULT_AGENT = 'default';
 /** Last element the user pointed at in picker mode */
 let lastPick = null;
-/** Last Forge block the user placed onto the page */
+/** Last AideUI block the user placed onto the page */
 let lastPlace = null;
 /** After automation goes quiet, tear down page observers/cursor (Codex-style release). */
 const AGENT_UI_IDLE_MS = 2500;

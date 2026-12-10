@@ -1,16 +1,16 @@
-# Forge Design
+# AideUI Design
 
 <img src="assets/demo.gif" alt="在页面上选中「新建账号」按钮，让 AI 把文案改成「添加成员」，源码和页面随即更新" width="100%" />
 
 **让本机的 AI 编程助手用上你自己的 Chrome：点选组件改界面，也能读页面、点按钮、截图、看报错。**
 
-Forge Design 是 [Forge UI](https://forgeui.org) 的工具：一个 Chrome 插件加一个本机桥接。AI 由你本机已登录的编程助手来当（Claude Code、Codex 等），它通过桥接操作你正在用的 Chrome，带着你的登录状态。页面内容留在本机，不经过云端。
+AideUI Design 是 [AideUI](https://aideui.com) 的工具：一个 Chrome 插件加一个本机桥接。AI 由你本机已登录的编程助手来当（Claude Code、Codex 等），它通过桥接操作你正在用的 Chrome，带着你的登录状态。页面内容留在本机，不经过云端。
 
-[完整演示视频（41 秒）](https://github.com/user-attachments/assets/535ce7a8-f746-42ab-ad97-9f0345165487) · [Forge UI](https://github.com/forge-ui/forge) · [Forge Starter](https://github.com/forge-ui/forge-starter) · [License: MIT](LICENSE)
+[完整演示视频（41 秒）](https://github.com/user-attachments/assets/535ce7a8-f746-42ab-ad97-9f0345165487) · [AideUI](https://github.com/aideui/aideui) · [AideUI Starter](https://github.com/aideui/starter) · [License: MIT](LICENSE)
 
 ## 两种用法
 
-**改界面。** 打开你的应用，在侧边栏点「选择元素」再点页面上的目标，说「把这个按钮改成主色，文案改成保存」。AI 拿到的是真实 selector、文案和样式，直接改你的源码。也可以框选截图画标记，或者从组件盘把 Forge 组件拖到页面上，确认后写进源码。
+**改界面。** 打开你的应用，在侧边栏点「选择元素」再点页面上的目标，说「把这个按钮改成主色，文案改成保存」。AI 拿到的是真实 selector、文案和样式，直接改你的源码。也可以框选截图画标记，或者从组件盘把 AideUI 组件拖到页面上，确认后写进源码。
 
 **让 AI 用你的 Chrome。** 不管在侧边栏还是终端里，都可以让 AI 去看、去点：
 
@@ -36,7 +36,7 @@ Forge Design 是 [Forge UI](https://forgeui.org) 的工具：一个 Chrome 插�
 **1. 启动本机桥接**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/forge-ui/forge-design-extension/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/aideui/design-extension/main/install.sh | bash
 ```
 
 装好依赖，拉起 `127.0.0.1:3847`，macOS 上写成开机自启。在仓库里开发时直接 `./install.sh`。
@@ -61,7 +61,7 @@ curl -fsSL https://raw.githubusercontent.com/forge-ui/forge-design-extension/mai
 ## 侧边栏
 
 - **选择元素 / 截图标注**：输入框左下角。选中后再说要改什么。
-- **组件盘**：点 **+**，把 Forge 组件拖到锚点旁；多个组件按 `#1` `#2` 编号，确认「写入源码」后一次写完。
+- **组件盘**：点 **+**，把 AideUI 组件拖到锚点旁；多个组件按 `#1` `#2` 编号，确认「写入源码」后一次写完。
 - **选 AI**：发送键旁的「自动 ▾」只列出本机装好并登录的 AI。「自动」优先用你上次用的那个，还没回复就出错时换下一个；已有的对话固定由原来的 AI 接着答。
 - **会话**：标题处拉取会话，默认只看侧边栏里发起的，可切到「全部」；会话旁的按钮能在 Terminal 里接着聊。
 
@@ -127,9 +127,9 @@ npm run e2e   # 在你的 Chrome 里用自己的后台标签跑一遍本地测�
 
 | 项目 | 说明 |
 |------|------|
-| [forge-ui/forge](https://github.com/forge-ui/forge) | Forge UI 组件库与文档，站点 [forgeui.org](https://forgeui.org) |
-| [forge-ui/forge-starter](https://github.com/forge-ui/forge-starter) | 用 Forge UI 搭管理后台的样板 |
-| [forge-ui/forge-agent](https://github.com/forge-ui/forge-agent) | 基于 Forge 的 Agent 产品壳 |
+| [aideui/aideui](https://github.com/aideui/aideui) | AideUI 组件库与文档，站点 [aideui.com](https://aideui.com) |
+| [aideui/starter](https://github.com/aideui/starter) | 用 AideUI 搭管理后台的样板 |
+| [forge-ui/forge-agent](https://github.com/forge-ui/forge-agent) | 基于 AideUI 的 Agent 产品壳 |
 
 ## License
 

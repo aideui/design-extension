@@ -1,11 +1,11 @@
 ---
 name: forge-design
-description: Use when you need the user's real Chrome through Forge Design — editing or inspecting a web app (pick-to-edit, last-pick, last-place, selectors, layout, copy), reading or clicking through a page the user is logged in to, taking page screenshots, or reading console and network errors. Do not use for social-account ops or general web scraping.
+description: Use when you need the user's real Chrome through AideUI Design — editing or inspecting a web app (pick-to-edit, last-pick, last-place, selectors, layout, copy), reading or clicking through a page the user is logged in to, taking page screenshots, or reading console and network errors. Do not use for social-account ops or general web scraping.
 ---
 
-# Forge Design
+# AideUI Design
 
-Forge Design is a local design tool. The user picks a component in Chrome, or places a Forge block onto the page; you change that UI from their local coding agent (you).
+AideUI Design is a local design tool. The user picks a component in Chrome, or places a Forge block onto the page; you change that UI from their local coding agent (you).
 
 Use `scripts/bridge.sh` only when you need the live page (last pick, last place, snapshot, click). Prefer the side panel pick or place over guessing selectors.
 
@@ -27,7 +27,7 @@ Use `scripts/bridge.sh` only when you need the live page (last pick, last place,
 
 ## Placing a Forge block
 
-- Import from `@forge-ui-official/core` only. Do not hand-roll an equivalent.
+- Import from `@aideui/core` only. Do not hand-roll an equivalent.
 - Colors must stay in the `fg-*` token system. Semantic status uses Kit `StatusBadge` with the default `variant="soft"` (pale fill, hairline outline, same-hue text — match official finance Transaction). Do not use `variant="solid"`, `Label` as status, or hand-rolled pills. Categories, roles, and tags stay plain text. Rainbow chips on enums are a telltale AI smell — flag and rewrite them when you see them on a page you are editing.
 - If cwd is a local Forge / Next app, write real source next to the anchors. Do not only mutate the live DOM.
 - If the current Chrome page is not that app, say so. Do not claim the live page changed.

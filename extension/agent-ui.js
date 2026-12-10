@@ -1,5 +1,5 @@
 /**
- * Forge Design — washed original favicon + rounded mouse overlay
+ * AideUI Design — washed original favicon + rounded mouse overlay
  * and a visible automation pointer on the page.
  */
 (function () {

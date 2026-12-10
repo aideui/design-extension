@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Install and start the local Forge Design bridge.
+# Install and start the local AideUI Design bridge.
 # The Chrome extension is only the UI. This service talks to local Grok.
 set -euo pipefail
 
-REPO="https://github.com/forge-ui/forge-design-extension"
+REPO="https://github.com/aideui/design-extension"
 LABEL="com.forge-ui.forge-design-bridge"
 PORT="${BRIDGE_PORT:-3847}"
 HOME_DIR="${HOME:?}"
@@ -41,7 +41,7 @@ else
     else
       curl -fsSL "$REPO/archive/refs/heads/main.tar.gz" | tar -xz -C "$INSTALL_ROOT"
       rm -rf "$app_dir"
-      mv "$INSTALL_ROOT/forge-design-extension-main" "$app_dir"
+      mv "$INSTALL_ROOT/design-extension-main" "$app_dir"
     fi
   fi
 fi
@@ -114,7 +114,7 @@ done
 
 echo
 if [ "$ok" -eq 1 ]; then
-  echo "Forge Design bridge is running at http://127.0.0.1:${PORT}"
+  echo "AideUI Design bridge is running at http://127.0.0.1:${PORT}"
   echo "Open the Chrome extension side panel. It will connect by itself."
 else
   echo "error: bridge did not become healthy on port ${PORT}" >&2
