@@ -6,7 +6,7 @@
 
 AideUI Design 是 [AideUI](https://aideui.com) 的工具：一个 Chrome 插件加一个本机桥接。AI 由你本机已登录的编程助手来当（Claude Code、Codex 等），它通过桥接操作你正在用的 Chrome，带着你的登录状态。页面内容留在本机，不经过云端。
 
-[完整演示视频（41 秒）](https://github.com/user-attachments/assets/535ce7a8-f746-42ab-ad97-9f0345165487) · [AideUI](https://github.com/aideui/aideui) · [AideUI Starter](https://github.com/aideui/starter) · [License: MIT](LICENSE)
+[完整演示视频（41 秒）](https://github.com/user-attachments/assets/e2a41c60-c31e-4179-b2b6-a1d78d820e82) · [AideUI](https://github.com/aideui/aideui) · [AideUI Starter](https://github.com/aideui/starter) · [License: MIT](LICENSE)
 
 ## 两种用法
 
