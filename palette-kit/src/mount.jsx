@@ -30,7 +30,7 @@ class PreviewError extends Component {
   }
 
   componentDidCatch(error) {
-    console.warn('[Forge palette]', this.props.name, error);
+    console.warn('[AideUI palette]', this.props.name, error);
   }
 
   render() {
@@ -62,7 +62,7 @@ export function mount(el, spec = {}) {
     root = createRoot(el);
     roots.set(el, root);
   }
-  const name = spec.exportName || spec.name || 'Forge';
+  const name = spec.exportName || spec.name || 'AideUI';
   root.render(
     <PreviewError name={name}>
       {sample(name, spec.variant, spec.surface)}

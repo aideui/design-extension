@@ -32,7 +32,7 @@
       ],
       "js": [
         "agent-ui.js",
-        "vendor/forge-palette.js",
+        "vendor/aideui-palette.js",
         "content.js"
       ],
       "run_at": "document_idle",
@@ -61,7 +61,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["vendor/forge-kit.css"],
+      "resources": ["vendor/aideui-kit.css"],
       "matches": ["<all_urls>"]
     }
   ]

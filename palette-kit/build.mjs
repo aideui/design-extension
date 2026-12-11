@@ -10,12 +10,12 @@ mkdirSync(outDir, { recursive: true });
 
 const css = spawnSync(
   'npx',
-  ['@tailwindcss/cli', '-i', 'src/input.css', '-o', resolve(outDir, 'forge-kit.css'), '--minify'],
+  ['@tailwindcss/cli', '-i', 'src/input.css', '-o', resolve(outDir, 'aideui-kit.css'), '--minify'],
   { cwd: root, stdio: 'inherit' },
 );
 if (css.status !== 0) process.exit(css.status || 1);
 
-const cssPath = resolve(outDir, 'forge-kit.css');
+const cssPath = resolve(outDir, 'aideui-kit.css');
 writeFileSync(
   cssPath,
   readFileSync(cssPath, 'utf8')
@@ -26,7 +26,7 @@ writeFileSync(
 await esbuild.build({
   absWorkingDir: root,
   entryPoints: ['src/mount.jsx'],
-  outfile: resolve(outDir, 'forge-palette.js'),
+  outfile: resolve(outDir, 'aideui-palette.js'),
   bundle: true,
   format: 'iife',
   globalName: 'ForgePalette',
@@ -35,6 +35,7 @@ await esbuild.build({
   alias: {
     'next/navigation': resolve(root, 'src/next-stubs.js'),
     'next/link': resolve(root, 'src/next-stubs.js'),
+    streamdown: resolve(root, 'src/streamdown-stub.js'),
     react: resolve(root, 'node_modules/react'),
     'react-dom': resolve(root, 'node_modules/react-dom'),
   },

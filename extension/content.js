@@ -1566,7 +1566,7 @@ function showPlaceGhost(el, position, component, place) {
   const shadow = ghost.attachShadow({ mode: 'open' });
   const index = placeGhosts.length + 1;
   place.index = index;
-  const kit = chrome.runtime.getURL('vendor/forge-kit.css');
+  const kit = chrome.runtime.getURL('vendor/aideui-kit.css');
   shadow.innerHTML =
     `<style>${PLACE_GHOST_CSS}</style>` +
     `<link rel="stylesheet" href="${kit}">` +
