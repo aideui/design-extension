@@ -135,7 +135,7 @@ import {
   TypographyWeightSample,
   UserCard,
   WheelChartStatCard,
-} from '@forge-ui-official/core';
+} from '@aideui/core';
 import {
   AddCircleLinear,
   BellBoldDuotone,
@@ -162,11 +162,11 @@ const CHART_COLORS = ['purple', 'blue', 'green', 'red', 'orange', 'yellow', 'cya
 const CARD_THEMES = ['white', 'black', 'purple', 'blue', 'green', 'red', 'yellow', 'cyan'];
 const SEGMENTS = [{ value: 40 }, { value: 30 }, { value: 30 }];
 const TABLE_ROWS = [
-  { name: 'Jane Cooper', email: 'jane@forge.dev', status: 'Active' },
-  { name: 'Alex Chen', email: 'alex@forge.dev', status: 'Pending' },
+  { name: 'Jane Cooper', email: 'jane@aideui.com', status: 'Active' },
+  { name: 'Alex Chen', email: 'alex@aideui.com', status: 'Pending' },
 ];
 const TABLE_COLUMNS = [
-  { key: 'name', header: 'Name', render: (row) => <CellText>{row.name}</CellText> },
+  { key: 'name', header: 'Name', minWidth: 200, render: (row) => <CellText>{row.name}</CellText> },
   { key: 'status', header: 'Status', render: (row) => <StatusBadge label={row.status} color={row.status === 'Active' ? 'green' : 'yellow'} /> },
 ];
 const SELECT_OPTIONS = [
@@ -199,8 +199,8 @@ export function sample(exportName, variant = 'default', surface) {
         mode={v === 'dark' ? 'dark' : 'light'}
         profilePosition="topbar"
         accent="purple"
-        logoText="Forge"
-        teamName="Forge Studio"
+        logoText="AideUI"
+        teamName="AideUI Studio"
         teamMemberCount={12}
         menuItems={[
           { label: 'Overview', href: '/', icon: <WalletBoldDuotone size={20} /> },
@@ -264,7 +264,7 @@ export function sample(exportName, variant = 'default', surface) {
     Breadcrumbs: <Breadcrumbs items={[{ label: 'Home' }, { label: 'Page' }]} />,
     SidebarMenu: (
       <SidebarMenu
-        logoText="Forge"
+        logoText="AideUI"
         mainMenuItems={[
           { label: 'Overview', href: '/', active: true, icon: <WalletBoldDuotone size={20} /> },
           { label: 'Projects', href: '/p', icon: <ChartSquareBoldDuotone size={20} /> },
@@ -290,7 +290,7 @@ export function sample(exportName, variant = 'default', surface) {
     ),
     CellText: <CellText>Jane Cooper</CellText>,
     CellTextSubtitle: <CellTextSubtitle title="Jane Cooper" subtitle="Product" />,
-    CellMuted: <CellMuted>jane@forge.dev</CellMuted>,
+    CellMuted: <CellMuted>jane@aideui.com</CellMuted>,
     CellImageText: <CellImageText src={AV} title="Jane Cooper" subtitle="Admin" rounded="full" />,
     StatusBadge: <StatusBadge label="Active" color={['green', 'yellow', 'red', 'grey'].includes(v) ? v : 'green'} />,
     ProgressBadge: <ProgressBadge label="+12%" color={['green', 'red', 'grey'].includes(v) ? v : 'green'} />,
@@ -299,7 +299,7 @@ export function sample(exportName, variant = 'default', surface) {
     CellStatusDot: <CellStatusDot label="Online" color="green" />,
     CellNumber: <CellNumber value="1,248" trend="up" badge="+4%" />,
     CellProgressBar: <CellProgressBar value="$400" percent={64} />,
-    CellCode: <CellCode code="FORGE-204" />,
+    CellCode: <CellCode code="AIDE-204" />,
     CellRating: <CellRating score="4.8" />,
     CellFile: <CellFile name="brief.pdf" size="1.2 MB" />,
     CellActions: <CellActions actions={['eye', 'pen', 'trash']} />,
@@ -316,7 +316,7 @@ export function sample(exportName, variant = 'default', surface) {
       />
     ),
     ListItem: <ListItem lead={{ kind: 'icon', icon: <WalletBoldDuotone size={20} />, color: 'purple' }} title="Revenue" subtitle="This month" value="$24,500" trend="10%" />,
-    DescriptionItem: <DescriptionItem lead={{ kind: 'icon', icon: <LetterBoldDuotone size={20} />, color: 'purple' }} label="Email" content="a@forge.dev" />,
+    DescriptionItem: <DescriptionItem lead={{ kind: 'icon', icon: <LetterBoldDuotone size={20} />, color: 'purple' }} label="Email" content="a@aideui.com" />,
     FilterGroup: (
       <FilterGroup
         title="Status"
@@ -455,7 +455,7 @@ export function sample(exportName, variant = 'default', surface) {
       />
     ),
     ProductRow: <ProductRow image={IMG} title="Sneaker" subtitle="$89" />,
-    TextField: <TextField label="Email" placeholder="name@forge.dev" shape={v === 'pill' ? 'pill' : 'rounded'} />,
+    TextField: <TextField label="Email" placeholder="name@aideui.com" shape={v === 'pill' ? 'pill' : 'rounded'} />,
     TextFieldSelectSuffix: (
       <TextField
         label="Amount"

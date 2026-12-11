@@ -1566,7 +1566,7 @@ function showPlaceGhost(el, position, component, place) {
   const shadow = ghost.attachShadow({ mode: 'open' });
   const index = placeGhosts.length + 1;
   place.index = index;
-  const kit = chrome.runtime.getURL('vendor/forge-kit.css');
+  const kit = chrome.runtime.getURL('vendor/aideui-kit.css');
   shadow.innerHTML =
     `<style>${PLACE_GHOST_CSS}</style>` +
     `<link rel="stylesheet" href="${kit}">` +
@@ -2699,7 +2699,7 @@ async function measureForCapture({ selector, scrollTo, hideFixed, detectScroller
   };
 }
 
-window.__gcbContentVersion = '0.4.1';
+window.__gcbContentVersion = '0.4.2';
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.type === 'ping') {

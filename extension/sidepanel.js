@@ -1062,7 +1062,7 @@ function startAnnotate() {
   });
 }
 
-const KIT_HREF = 'vendor/forge-kit.css';
+const KIT_HREF = 'vendor/aideui-kit.css';
 
 function mountForgePreview(host, spec) {
   const shadow = host.attachShadow({ mode: 'open' });

@@ -6,7 +6,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@forge-ui-official/core": "file:../../forge/core",
+    "@aideui/core": "^0.14.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "solar-icon-set": "^2.0.1"

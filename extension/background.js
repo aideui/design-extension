@@ -1220,7 +1220,7 @@ async function enableAgentUi(tabId) {
 
 // tabs.sendMessage without frameId reaches every frame; subframes may run content.js too.
 const TOP_FRAME = { frameId: 0 };
-const CONTENT_SCRIPTS = ['agent-ui.js', 'vendor/forge-palette.js', 'content.js'];
+const CONTENT_SCRIPTS = ['agent-ui.js', 'vendor/aideui-palette.js', 'content.js'];
 const CONTENT_SCRIPT_VERSION = chrome.runtime.getManifest().version;
 
 async function ensureContentScript(tabId, opts = {}) {
@@ -1240,7 +1240,7 @@ async function ensureContentScript(tabId, opts = {}) {
         try {
           await chrome.scripting.executeScript({
             target: { tabId },
-            files: ['vendor/forge-palette.js'],
+            files: ['vendor/aideui-palette.js'],
           });
         } catch {}
       }
