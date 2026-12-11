@@ -166,7 +166,7 @@ const TABLE_ROWS = [
   { name: 'Alex Chen', email: 'alex@aideui.com', status: 'Pending' },
 ];
 const TABLE_COLUMNS = [
-  { key: 'name', header: 'Name', render: (row) => <CellText>{row.name}</CellText> },
+  { key: 'name', header: 'Name', minWidth: 200, render: (row) => <CellText>{row.name}</CellText> },
   { key: 'status', header: 'Status', render: (row) => <StatusBadge label={row.status} color={row.status === 'Active' ? 'green' : 'yellow'} /> },
 ];
 const SELECT_OPTIONS = [
